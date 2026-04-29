@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Montessori Tbilisi</title>
+
+  <!-- Google Fonts: Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind custom config must come BEFORE the CDN script -->
+  <script>
+    tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              navy:    '#2D3A8C',
+              mustard: '#F5D547',
+              mint:    '#5BA888',
+              pink:    '#F4B5C4',
+              sky:     '#7BC8E8',
+              cream:   '#FFF8E7',
+            },
+            fontFamily: {
+              sans: ['Nunito', 'sans-serif'],
+            },
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    html { scroll-behavior: auto; }
+    body { font-family: 'Nunito', sans-serif; background-color: #FFF8E7; color: #2D3A8C; }
+
+    @keyframes blobFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33%       { transform: translateY(-14px) rotate(3deg); }
+      66%       { transform: translateY(7px) rotate(-2deg); }
+    }
+    .blob-float      { animation: blobFloat 7s ease-in-out infinite; }
+    .blob-float-slow { animation: blobFloat 11s ease-in-out infinite; }
+    .blob-float-mid  { animation: blobFloat 9s ease-in-out infinite 1.5s; }
+
+    .nav-link { transition: color .2s; }
+    .nav-link:hover { color: #F5D547; }
+
+    .card-lift { transition: transform .25s, box-shadow .25s; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 18px 48px rgba(45,58,140,.13); }
+
+    .lang-btn { transition: background .2s, color .2s; cursor: pointer; }
+    .lang-btn.active { background: #F5D547; color: #2D3A8C; }
+
+    /* Focus ring */
+    input:focus, textarea:focus { outline: none; border-color: #5BA888; }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     HEADER — sticky top bar
+═══════════════════════════════════════════════════════ -->
+<header class="sticky top-0 z-50 bg-[#FFF8E7]/95 backdrop-blur-sm border-b border-[#F4B5C4]/40 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
+
+    <!-- Wordmark -->
+    <a href="#top" class="flex items-center gap-2.5 shrink-0">
+      <!-- Flower SVG -->
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#F4B5C4" transform="rotate(0 19 19)"/>
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#F5D547" transform="rotate(60 19 19)"/>
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#7BC8E8" transform="rotate(120 19 19)"/>
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#F4B5C4" transform="rotate(180 19 19)"/>
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#5BA888" transform="rotate(240 19 19)"/>
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#F5D547" transform="rotate(300 19 19)"/>
+        <circle cx="19" cy="19" r="6.5" fill="#FFF8E7"/>
+        <circle cx="19" cy="19" r="4" fill="#F5D547"/>
+      </svg>
+      <div class="leading-tight">
+        <span class="font-black text-xl text-[#2D3A8C] tracking-tight">Montessori </span><span class="font-black text-xl text-[#5BA888] tracking-tight">Tbilisi</span>
+      </div>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="#classes" class="nav-link font-bold text-[#2D3A8C] text-sm" data-en="Classes"  data-ka="კლასები">Classes</a>
+      <a href="#pricing" class="nav-link font-bold text-[#2D3A8C] text-sm" data-en="Pricing"  data-ka="ფასები">Pricing</a>
+      <a href="#about"   class="nav-link font-bold text-[#2D3A8C] text-sm" data-en="About"    data-ka="ჩვენს შესახებ">About</a>
+      <a href="#contact" class="nav-link font-bold text-[#2D3A8C] text-sm" data-en="Contact"  data-ka="კონტაქტი">Contact</a>
+    </nav>
+
+    <!-- Right controls -->
+    <div class="flex items-center gap-3">
+      <!-- Language toggle -->
+      <div class="flex rounded-full border-2 border-[#2D3A8C] overflow-hidden text-xs font-black">
+        <button id="btn-en" class="lang-btn active px-3 py-1 text-[#2D3A8C]" onclick="setLang('en')">EN</button>
+        <button id="btn-ka" class="lang-btn px-3 py-1 text-[#2D3A8C]"        onclick="setLang('ka')">KA</button>
+      </div>
+      <!-- Book Trial CTA -->
+      <a href="#contact"
+         class="hidden sm:inline-block bg-[#F5D547] text-[#2D3A8C] font-black text-sm px-5 py-2 rounded-full hover:bg-yellow-300 transition-colors"
+         data-en="Book Trial" data-ka="სცადე">Book Trial</a>
+      <!-- Hamburger -->
+      <button class="md:hidden p-1.5" onclick="toggleMobileMenu()" aria-label="Menu">
+        <svg class="w-6 h-6 text-[#2D3A8C]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile nav -->
+  <div id="mobile-menu" class="hidden md:hidden bg-[#FFF8E7] border-t border-[#F4B5C4]/30 px-6 py-4 flex-col gap-4 font-bold text-[#2D3A8C]">
+    <a href="#classes" onclick="toggleMobileMenu()" data-en="Classes"  data-ka="კლასები">Classes</a>
+    <a href="#pricing" onclick="toggleMobileMenu()" data-en="Pricing"  data-ka="ფასები">Pricing</a>
+    <a href="#about"   onclick="toggleMobileMenu()" data-en="About"    data-ka="ჩვენს შესახებ">About</a>
+    <a href="#contact" onclick="toggleMobileMenu()" data-en="Contact"  data-ka="კონტაქტი">Contact</a>
+    <a href="#contact" onclick="toggleMobileMenu()"
+       class="bg-[#F5D547] text-center rounded-full py-2.5 font-black"
+       data-en="Book Trial" data-ka="სცადე">Book Trial</a>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO — mint background, pink + sky blobs
+═══════════════════════════════════════════════════════ -->
+<section id="top" class="relative bg-[#5BA888] overflow-hidden min-h-[92vh] flex items-center">
+
+  <!-- Blobs -->
+  <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+    <!-- Pink blob — top left -->
+    <svg class="absolute -top-24 -left-24 w-[420px] h-[420px] blob-float" viewBox="0 0 400 400" fill="none">
+      <path d="M200,45 C295,25 375,105 362,205 C349,305 265,375 168,362 C71,349 14,265 30,165 C46,65 105,65 200,45Z" fill="#F4B5C4" opacity="0.72"/>
+    </svg>
+    <!-- Sky blob — bottom right -->
+    <svg class="absolute -bottom-20 -right-20 w-[460px] h-[460px] blob-float-slow" viewBox="0 0 400 400" fill="none">
+      <path d="M218,38 C312,18 398,114 382,214 C366,314 278,390 178,378 C78,366 8,278 26,175 C44,72 124,58 218,38Z" fill="#7BC8E8" opacity="0.55"/>
+    </svg>
+    <!-- Cream tint mid -->
+    <svg class="absolute top-1/3 left-1/3 w-[300px] h-[300px] blob-float-mid" viewBox="0 0 400 400" fill="none">
+      <path d="M205,55 C295,40 370,125 352,220 C334,315 248,380 155,360 C62,340 10,250 35,158 C60,66 115,70 205,55Z" fill="#FFF8E7" opacity="0.22"/>
+    </svg>
+
+    <!-- Decorative stars -->
+    <svg class="absolute top-14 right-1/4 w-9 h-9" viewBox="0 0 36 36" fill="#F5D547">
+      <path d="M18 2l2.9 9H29l-7.3 5.3 2.8 9L18 20.2 11.5 25.3l2.8-9L7 11h8.1z"/>
+    </svg>
+    <svg class="absolute bottom-20 left-1/3 w-6 h-6 opacity-80" viewBox="0 0 36 36" fill="#F5D547">
+      <path d="M18 2l2.9 9H29l-7.3 5.3 2.8 9L18 20.2 11.5 25.3l2.8-9L7 11h8.1z"/>
+    </svg>
+    <!-- Bird -->
+    <svg class="absolute top-1/4 right-12 w-16 h-10 opacity-25" viewBox="0 0 64 36" fill="none">
+      <path d="M2,22 Q16,5 32,16 Q48,5 62,22" stroke="#2D3A8C" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32,16 Q37,26 32,32 Q27,26 32,16Z" fill="#2D3A8C" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-20 grid md:grid-cols-2 gap-12 items-center w-full">
+
+    <!-- Left text -->
+    <div>
+      <div class="inline-block bg-[#F5D547] text-[#2D3A8C] text-xs font-black px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest"
+           data-en="Tbilisi · Georgia" data-ka="თბილისი · საქართველო">Tbilisi · Georgia</div>
+      <h1 class="text-4xl sm:text-5xl lg:text-[3.6rem] font-black text-[#2D3A8C] leading-[1.08] mb-6"
+          data-en="A Montessori home for curious little ones in Tbilisi"
+          data-ka="მონტესორის სახლი ცნობისმოყვარე პატარებისთვის თბილისში">
+        A Montessori home for curious little ones in Tbilisi
+      </h1>
+      <p class="text-lg sm:text-xl text-[#2D3A8C]/85 font-semibold mb-10 max-w-md leading-relaxed"
+         data-en="Gentle, guided early-childhood education for ages 1.5 to 8."
+         data-ka="ნაზი, წარმართული ადრეული განათლება 1.5-დან 8 წლამდე.">
+        Gentle, guided early-childhood education for ages 1.5 to 8.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#contact"
+           class="bg-[#F5D547] text-[#2D3A8C] font-black text-base px-7 py-3.5 rounded-full hover:bg-yellow-300 transition-colors"
+           data-en="Book a free trial" data-ka="სცადე უფასოდ">Book a free trial</a>
+        <a href="#classes"
+           class="border-2 border-[#2D3A8C] text-[#2D3A8C] font-black text-base px-7 py-3.5 rounded-full hover:bg-[#2D3A8C] hover:text-[#FFF8E7] transition-colors"
+           data-en="See our classes" data-ka="ნახე კლასები">See our classes</a>
+      </div>
+    </div>
+
+    <!-- Right photo -->
+    <div class="relative flex justify-center items-center">
+      <svg class="absolute w-[115%] h-[115%]" viewBox="0 0 440 440" fill="none">
+        <path d="M228,42 C320,22 408,112 395,218 C382,324 296,404 194,392 C92,380 18,294 32,188 C46,82 136,62 228,42Z" fill="#F4B5C4" opacity="0.65"/>
+      </svg>
+      <div class="relative z-10 rounded-[40px] overflow-hidden w-72 h-80 sm:w-80 sm:h-96 shadow-2xl">
+        <img src="img-hero.jpg"
+             alt="Montessori Tbilisi classroom"
+             class="w-full h-full object-cover object-center" />
+      </div>
+      <!-- Small flower accent -->
+      <svg class="absolute -bottom-4 -left-4 w-16 h-16 blob-float-mid" viewBox="0 0 38 38" fill="none">
+        <ellipse cx="19" cy="10" rx="4.5" ry="7.5" fill="#F5D547" transform="rotate(0 19 19)"/>
+        <ellipse cx="19" cy="10" rx="4.5" ry="7.5" fill="#7BC8E8" transform="rotate(72 19 19)"/>
+        <ellipse cx="19" cy="10" rx="4.5" ry="7.5" fill="#F4B5C4" transform="rotate(144 19 19)"/>
+        <ellipse cx="19" cy="10" rx="4.5" ry="7.5" fill="#5BA888" transform="rotate(216 19 19)"/>
+        <ellipse cx="19" cy="10" rx="4.5" ry="7.5" fill="#F5D547" transform="rotate(288 19 19)"/>
+        <circle cx="19" cy="19" r="5.5" fill="#FFF8E7"/>
+        <circle cx="19" cy="19" r="3.5" fill="#F5D547"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CLASSES — 2×2 grid
+═══════════════════════════════════════════════════════ -->
+<section id="classes" class="bg-[#FFF8E7] py-24 px-4 sm:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-14">
+      <p class="text-[#5BA888] font-black uppercase tracking-widest text-sm mb-2"
+         data-en="What we offer" data-ka="ჩვენი შეთავაზება">What we offer</p>
+      <h2 class="text-4xl sm:text-5xl font-black text-[#2D3A8C]"
+          data-en="Our Classes" data-ka="ჩვენი კლასები">Our Classes</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-8">
+
+      <!-- Card: Daycare -->
+      <div class="card-lift bg-white rounded-[40px] overflow-hidden flex flex-col">
+        <div class="h-52 overflow-hidden">
+          <img src="img-daycare.jpg"
+               alt="Daycare" class="w-full h-full object-cover object-top" />
+        </div>
+        <div class="p-8 flex-1 flex flex-col">
+          <span class="inline-block bg-[#F5D547] text-[#2D3A8C] text-xs font-black px-3 py-1 rounded-full mb-3 self-start"
+                data-en="Ages 1.5 – 6" data-ka="1.5 – 6 წელი">Ages 1.5 – 6</span>
+          <h3 class="text-2xl font-black mb-3 text-[#2D3A8C]"
+              data-en="Daycare" data-ka="საბავშვო ბაღი">Daycare</h3>
+          <p class="text-[#2D3A8C]/70 font-semibold leading-relaxed"
+             data-en="Half-day or full-day Montessori care — a warm, structured home away from home for your little one."
+             data-ka="ნახევარდღიური ან სრული დღის მონტესორის მოვლა — თბილი, სტრუქტურირებული გარემო თქვენი პატარასთვის.">
+            Half-day or full-day Montessori care — a warm, structured home away from home for your little one.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card: Independent Child -->
+      <div class="card-lift bg-white rounded-[40px] overflow-hidden flex flex-col">
+        <div class="h-52 overflow-hidden">
+          <img src="img-independent.jpg"
+               alt="Independent Child class" class="w-full h-full object-cover" style="object-position: 50% 70%" />
+        </div>
+        <div class="p-8 flex-1 flex flex-col">
+          <span class="inline-block bg-[#7BC8E8] text-[#2D3A8C] text-xs font-black px-3 py-1 rounded-full mb-3 self-start"
+                data-en="Ages 1.5 – 3.5" data-ka="1.5 – 3.5 წელი">Ages 1.5 – 3.5</span>
+          <h3 class="text-2xl font-black mb-3 text-[#2D3A8C]"
+              data-en="Independent Child" data-ka="დამოუკიდებელი ბავშვი">Independent Child</h3>
+          <p class="text-[#2D3A8C]/70 font-semibold leading-relaxed"
+             data-en="First Montessori sessions without parents — nurturing independence, focus, and curiosity in a safe, prepared environment."
+             data-ka="პირველი მონტესორის სეანსები მშობლების გარეშე — დამოუკიდებლობის, ყურადღების და ცნობისმოყვარეობის გამომუშავება.">
+            First Montessori sessions without parents — nurturing independence, focus, and curiosity in a safe, prepared environment.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card: Communicative Group -->
+      <div class="card-lift bg-white rounded-[40px] overflow-hidden flex flex-col">
+        <div class="h-52 overflow-hidden">
+          <img src="img-communicative.jpg"
+               alt="Communicative Group class" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-8 flex-1 flex flex-col">
+          <span class="inline-block bg-[#5BA888] text-white text-xs font-black px-3 py-1 rounded-full mb-3 self-start"
+                data-en="Ages 3 – 8" data-ka="3 – 8 წელი">Ages 3 – 8</span>
+          <h3 class="text-2xl font-black mb-3 text-[#2D3A8C]"
+              data-en="Communicative Group" data-ka="კომუნიკაციური ჯგუფი">Communicative Group</h3>
+          <p class="text-[#2D3A8C]/70 font-semibold leading-relaxed"
+             data-en="Gentle introduction to social life for children with developmental or sensory needs — at their own pace, with specialist support."
+             data-ka="სოციალური ცხოვრების ნაზი გაცნობა განვითარების ან სენსორული საჭიროებების მქონე ბავშვებისთვის — საკუთარი ტემპით.">
+            Gentle introduction to social life for children with developmental or sensory needs — at their own pace, with specialist support.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card: Mother & Child -->
+      <div class="card-lift bg-white rounded-[40px] overflow-hidden flex flex-col">
+        <div class="h-52 overflow-hidden">
+          <img src="img-mother-child.jpg"
+               alt="Mother and Child class" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-8 flex-1 flex flex-col">
+          <span class="inline-block bg-[#F4B5C4] text-[#2D3A8C] text-xs font-black px-3 py-1 rounded-full mb-3 self-start"
+                data-en="Ages 1.5 – 3" data-ka="1.5 – 3 წელი">Ages 1.5 – 3</span>
+          <h3 class="text-2xl font-black mb-3 text-[#2D3A8C]"
+              data-en="Mother &amp; Child" data-ka="დედა და შვილი">Mother &amp; Child</h3>
+          <p class="text-[#2D3A8C]/70 font-semibold leading-relaxed"
+             data-en="Gentle sessions for toddlers with a parent — building trust, confidence, and first Montessori experiences together."
+             data-ka="ნაზი სეანსები პატარებისთვის მშობლის თანხლებით — ნდობის, თავდაჯერებულობისა და პირველი მონტესორის გამოცდილების ჩამოყალიბება.">
+            Gentle sessions for toddlers with a parent — building trust, confidence, and first Montessori experiences together.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     WHY US — mustard background, 4 icon items
+═══════════════════════════════════════════════════════ -->
+<section class="bg-[#F5D547] py-24 px-4 sm:px-8 relative overflow-hidden">
+  <!-- Blob decoration -->
+  <svg class="absolute -bottom-24 -left-24 w-96 h-96 opacity-15 blob-float-mid" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <path d="M200,50 C300,20 390,120 365,225 C340,330 240,390 140,370 C40,350 -10,250 20,155 C50,60 100,80 200,50Z" fill="#2D3A8C"/>
+  </svg>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="text-center mb-14">
+      <h2 class="text-4xl sm:text-5xl font-black text-[#2D3A8C]"
+          data-en="Why Montessori Tbilisi?" data-ka="რატომ მონტესორი თბილისი?">Why Montessori Tbilisi?</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <!-- Why 1: Certified -->
+      <div class="bg-white/55 backdrop-blur rounded-[32px] p-8 text-center flex flex-col items-center gap-4">
+        <div class="w-16 h-16 bg-[#2D3A8C] rounded-2xl flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 32 32" stroke="#F5D547" stroke-width="2">
+            <rect x="4" y="4" width="24" height="18" rx="3"/>
+            <path d="M9 11h14M9 16h9" stroke-linecap="round"/>
+            <circle cx="16" cy="28" r="3" fill="#F5D547" stroke="none"/>
+            <path d="M13 25.5l-1.5 4M19 25.5l1.5 4" stroke="#F5D547" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-[#2D3A8C] font-black text-lg leading-snug"
+            data-en="Certified Montessori Specialists" data-ka="სერტიფიცირებული სპეციალისტები">Certified Montessori Specialists</h3>
+        <p class="text-[#2D3A8C]/70 font-semibold text-sm leading-relaxed"
+           data-en="All our educators hold internationally recognised Montessori certifications."
+           data-ka="ყველა ჩვენი პედაგოგი ფლობს საერთაშორისოდ აღიარებულ სერტიფიკატს.">
+          All our educators hold internationally recognised Montessori certifications.
+        </p>
+      </div>
+
+      <!-- Why 2: Unique materials -->
+      <div class="bg-white/55 backdrop-blur rounded-[32px] p-8 text-center flex flex-col items-center gap-4">
+        <div class="w-16 h-16 bg-[#5BA888] rounded-2xl flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 32 32" stroke="#FFF8E7" stroke-width="2">
+            <path d="M16 3l2.8 8.5H27l-7 5.2 2.7 8.5-7.5-5-7.5 5 2.7-8.5-7-5.2h8.2z" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="text-[#2D3A8C] font-black text-lg leading-snug"
+            data-en="Unique Materials" data-ka="უნიკალური მასალები">Unique Materials</h3>
+        <p class="text-[#2D3A8C]/70 font-semibold text-sm leading-relaxed"
+           data-en="Authentic Montessori materials not available anywhere else in Tbilisi."
+           data-ka="ავთენტური მონტესორის მასალები, სხვაგან თბილისში მიუწვდომელი.">
+          Authentic Montessori materials not available anywhere else in Tbilisi.
+        </p>
+      </div>
+
+      <!-- Why 3: Small groups -->
+      <div class="bg-white/55 backdrop-blur rounded-[32px] p-8 text-center flex flex-col items-center gap-4">
+        <div class="w-16 h-16 bg-[#F4B5C4] rounded-2xl flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 32 32" stroke="#2D3A8C" stroke-width="2">
+            <circle cx="12" cy="10" r="4"/>
+            <circle cx="22" cy="12" r="3"/>
+            <path d="M4 27c0-4.4 3.6-7 8-7s8 2.6 8 7" stroke-linecap="round"/>
+            <path d="M22 15c2.8 0 5.5 1.8 5.5 5.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-[#2D3A8C] font-black text-lg leading-snug"
+            data-en="Small Groups, Big Attention" data-ka="პატარა ჯგუფი, დიდი ყურადღება">Small Groups, Big Attention</h3>
+        <p class="text-[#2D3A8C]/70 font-semibold text-sm leading-relaxed"
+           data-en="Tiny class sizes mean every child gets truly personalised attention."
+           data-ka="პატარა ჯგუფები ნიშნავს, რომ ყველა ბავშვი იღებს ნამდვილ პერსონალიზებულ ყურადღებას.">
+          Tiny class sizes mean every child gets truly personalised attention.
+        </p>
+      </div>
+
+      <!-- Why 4: WhatsApp -->
+      <div class="bg-white/55 backdrop-blur rounded-[32px] p-8 text-center flex flex-col items-center gap-4">
+        <div class="w-16 h-16 bg-[#7BC8E8] rounded-2xl flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 32 32" stroke="#2D3A8C" stroke-width="2">
+            <path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.7c1.8 1 3.9 1.7 6.2 1.7 7.2 0 13-5.8 13-13S23.2 3 16 3z" stroke-linejoin="round"/>
+            <path d="M10.5 13c.5 3.3 5 7.8 8.3 8.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-[#2D3A8C] font-black text-lg leading-snug"
+            data-en="WhatsApp Parent Chat" data-ka="WhatsApp მშობელთა ჩატი">WhatsApp Parent Chat</h3>
+        <p class="text-[#2D3A8C]/70 font-semibold text-sm leading-relaxed"
+           data-en="Daily updates, photos, and direct teacher communication for every family."
+           data-ka="ყოველდღიური განახლებები, ფოტოები და პირდაპირი კავშირი მასწავლებელთან.">
+          Daily updates, photos, and direct teacher communication for every family.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PRICING — 3 cards
+═══════════════════════════════════════════════════════ -->
+<section id="pricing" class="bg-[#FFF8E7] py-24 px-4 sm:px-8 relative overflow-hidden">
+  <!-- Pink decorative blob -->
+  <svg class="absolute top-0 right-0 w-80 h-80 opacity-35 blob-float" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <path d="M210,40 C310,15 400,115 385,220 C370,325 275,395 170,380 C65,365 5,270 25,165 C45,60 110,65 210,40Z" fill="#F4B5C4"/>
+  </svg>
+  <!-- Sky decorative blob -->
+  <svg class="absolute bottom-0 left-0 w-64 h-64 opacity-30 blob-float-slow" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <path d="M200,55 C295,35 378,125 360,222 C342,319 252,388 155,372 C58,356 5,268 28,168 C51,68 105,75 200,55Z" fill="#7BC8E8"/>
+  </svg>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="text-center mb-14">
+      <p class="text-[#5BA888] font-black uppercase tracking-widest text-sm mb-2"
+         data-en="Transparent &amp; Fair" data-ka="გამჭვირვალე და სამართლიანი">Transparent &amp; Fair</p>
+      <h2 class="text-4xl sm:text-5xl font-black text-[#2D3A8C]"
+          data-en="Pricing" data-ka="ფასები">Pricing</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 items-stretch">
+
+      <!-- Classes -->
+      <div class="card-lift bg-white rounded-[40px] p-9 flex flex-col gap-5 border-2 border-[#F4B5C4]/50">
+        <div class="w-14 h-14 bg-[#F4B5C4] rounded-2xl flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 28 28" stroke="#2D3A8C" stroke-width="2">
+            <rect x="3" y="3" width="22" height="22" rx="4"/>
+            <path d="M8 10h12M8 14h8M8 18h10" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-black text-[#2D3A8C]" data-en="Classes" data-ka="კლასები">Classes</h3>
+        <div class="flex flex-col gap-3 flex-1">
+          <div class="flex justify-between items-center border-b border-[#2D3A8C]/10 pb-3">
+            <span class="font-semibold text-[#2D3A8C]/65" data-en="1 lesson" data-ka="1 გაკვეთილი">1 lesson</span>
+            <span class="font-black text-[#2D3A8C] text-xl">55 <span class="text-sm">GEL</span></span>
+          </div>
+          <div class="flex justify-between items-center border-b border-[#2D3A8C]/10 pb-3">
+            <span class="font-semibold text-[#2D3A8C]/65" data-en="4 lessons" data-ka="4 გაკვეთილი">4 lessons</span>
+            <span class="font-black text-[#2D3A8C] text-xl">175 <span class="text-sm">GEL</span></span>
+          </div>
+          <div class="flex justify-between items-center pb-3">
+            <span class="font-semibold text-[#2D3A8C]/65" data-en="8 lessons" data-ka="8 გაკვეთილი">8 lessons</span>
+            <span class="font-black text-[#2D3A8C] text-xl">350 <span class="text-sm">GEL</span></span>
+          </div>
+        </div>
+        <div class="bg-[#5BA888]/15 rounded-2xl p-4 text-center mt-auto">
+          <p class="font-black text-[#5BA888] text-sm"
+             data-en="First trial FREE for new families"
+             data-ka="პირველი სეანსი უფასოა ახალი ოჯახებისთვის">First trial FREE for new families</p>
+        </div>
+      </div>
+
+      <!-- Daycare (featured) -->
+      <div class="card-lift bg-[#2D3A8C] rounded-[40px] p-9 flex flex-col gap-5 relative overflow-hidden">
+        <svg class="absolute -bottom-12 -right-12 w-56 h-56 opacity-10" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+          <path d="M200,50 C300,20 390,120 365,225 C340,330 240,390 140,370 C40,350 -10,250 20,155 C50,60 100,80 200,50Z" fill="#F5D547"/>
+        </svg>
+        <div class="absolute top-7 right-7 bg-[#F5D547] text-[#2D3A8C] text-xs font-black px-3 py-1 rounded-full"
+             data-en="Most popular" data-ka="ყველაზე პოპულარული">Most popular</div>
+        <div class="w-14 h-14 bg-[#F5D547] rounded-2xl flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 28 28" stroke="#2D3A8C" stroke-width="2">
+            <circle cx="14" cy="14" r="10"/>
+            <path d="M14 8v6l3.5 2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-black text-[#FFF8E7]" data-en="Daycare" data-ka="საბავშვო ბაღი">Daycare</h3>
+        <div class="flex flex-col gap-3 flex-1 relative z-10">
+          <div class="flex justify-between items-center border-b border-[#FFF8E7]/20 pb-3">
+            <span class="font-semibold text-[#FFF8E7]/70" data-en="Half day / month" data-ka="ნახევარი დღე / თვე">Half day / month</span>
+            <span class="font-black text-[#F5D547] text-xl">900 <span class="text-sm text-[#FFF8E7]">GEL</span></span>
+          </div>
+          <div class="flex justify-between items-center pb-3">
+            <span class="font-semibold text-[#FFF8E7]/70" data-en="Full day / month" data-ka="სრული დღე / თვე">Full day / month</span>
+            <span class="font-black text-[#F5D547] text-xl">1350 <span class="text-sm text-[#FFF8E7]">GEL</span></span>
+          </div>
+        </div>
+        <div class="bg-[#FFF8E7]/12 rounded-2xl p-4 text-center mt-auto relative z-10">
+          <p class="font-black text-[#F5D547] text-sm"
+             data-en="7% discount for 2+ children"
+             data-ka="7% ფასდაკლება 2+ ბავშვისთვის">7% discount for 2+ children</p>
+        </div>
+      </div>
+
+      <!-- Birthdays -->
+      <div class="card-lift bg-white rounded-[40px] p-9 flex flex-col gap-5 border-2 border-[#7BC8E8]/50">
+        <div class="w-14 h-14 bg-[#7BC8E8] rounded-2xl flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 28 28" stroke="#2D3A8C" stroke-width="2">
+            <path d="M4 13h20v12H4z" rx="2"/>
+            <path d="M9 13V10c0-1.7 1.3-3 3-3s3 1.3 3 3v3M16 13V10c0-1.7 1.3-3 3-3" stroke-linecap="round"/>
+            <path d="M8 7C8 5.3 9 4 10.5 4S13 5.3 13 7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-black text-[#2D3A8C]" data-en="Birthdays" data-ka="დაბადების დღეები">Birthdays</h3>
+        <div class="flex flex-col gap-3">
+          <div class="flex justify-between items-start border-b border-[#2D3A8C]/10 pb-3">
+            <span class="font-semibold text-[#2D3A8C]/65 max-w-[60%]"
+                  data-en="Full package (up to 10 children)"
+                  data-ka="სრული პაკეტი (10 ბავშვამდე)">Full package<br/><span class="text-xs">(up to 10 children)</span></span>
+            <span class="font-black text-[#2D3A8C] text-xl">650 <span class="text-sm">GEL</span></span>
+          </div>
+        </div>
+        <ul class="flex flex-col gap-2.5 text-sm font-semibold text-[#2D3A8C]/70 flex-1">
+          <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-[#7BC8E8] shrink-0"></span><span data-en="Circle time" data-ka="წრის დრო">Circle time</span></li>
+          <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-[#7BC8E8] shrink-0"></span><span data-en="Masterclass" data-ka="მასტერკლასი">Masterclass</span></li>
+          <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-[#7BC8E8] shrink-0"></span><span data-en="Decorations" data-ka="დეკორაციები">Decorations</span></li>
+          <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-[#7BC8E8] shrink-0"></span><span data-en="Photo zone" data-ka="ფოტო ზონა">Photo zone</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════════════════════ -->
+<section id="about" class="bg-[#F4B5C4]/25 py-24 px-4 sm:px-8 relative overflow-hidden">
+  <svg class="absolute bottom-0 left-0 w-96 h-96 opacity-28 blob-float-slow" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <path d="M200,50 C290,30 370,100 360,200 C350,300 270,370 180,360 C90,350 20,270 30,170 C40,70 110,70 200,50Z" fill="#7BC8E8"/>
+  </svg>
+
+  <div class="max-w-7xl mx-auto relative z-10 grid md:grid-cols-2 gap-14 items-center">
+
+    <!-- Photo side -->
+    <div class="relative flex justify-center order-2 md:order-1">
+      <svg class="absolute w-[110%] h-[110%]" viewBox="0 0 440 440" fill="none" aria-hidden="true">
+        <path d="M215,40 C305,20 400,100 388,205 C376,310 285,398 185,385 C85,372 10,285 25,180 C40,75 125,60 215,40Z" fill="#5BA888" opacity="0.28"/>
+      </svg>
+      <div class="relative z-10 rounded-[40px] overflow-hidden w-72 sm:w-80 shadow-xl">
+        <video src="about-video.mp4"
+               autoplay loop muted playsinline
+               class="w-full h-auto block object-cover"></video>
+      </div>
+    </div>
+
+    <!-- Text side -->
+    <div class="order-1 md:order-2">
+      <p class="text-[#5BA888] font-black uppercase tracking-widest text-sm mb-2"
+         data-en="Our story" data-ka="ჩვენი ისტორია">Our story</p>
+      <h2 class="text-4xl sm:text-5xl font-black text-[#2D3A8C] mb-8"
+          data-en="About Us" data-ka="ჩვენს შესახებ">About Us</h2>
+      <p class="text-[#2D3A8C]/80 font-semibold leading-relaxed mb-6"
+         data-en="Montessori Tbilisi was founded by a team of passionate educators who believe that every child is born with a natural curiosity and an innate desire to learn. We follow the AMI-aligned Montessori philosophy — creating carefully prepared environments where children can work independently, develop concentration, and fall in love with learning at their own pace."
+         data-ka="მონტესორი თბილისი დაარსდა გატაცებული პედაგოგების გუნდის მიერ, რომლებიც მიიჩნევენ, რომ ყველა ბავშვი იბადება ბუნებრივი ცნობისმოყვარეობით. ჩვენ მივყვებით AMI-ს შეთანხმებულ მონტესორის ფილოსოფიას.">
+        Montessori Tbilisi was founded by a team of passionate educators who believe that every child is born with a natural curiosity and an innate desire to learn. We follow the AMI-aligned Montessori philosophy — creating carefully prepared environments where children can work independently, develop concentration, and fall in love with learning at their own pace.
+      </p>
+      <p class="text-[#2D3A8C]/80 font-semibold leading-relaxed mb-8"
+         data-en="Our small, dedicated team includes certified Montessori guides, a speech therapist, and a sensory integration specialist. We speak Georgian, English, and Russian — so every family feels at home. Our centre is located in the heart of Tbilisi, designed with love to feel like an extension of your child's home."
+         data-ka="ჩვენი გუნდი მოიცავს სერტიფიცირებულ მონტესორის გიდებს, სააზროვნო თერაპევტს და სენსორული ინტეგრაციის სპეციალისტს. ვლაპარაკობთ ქართულად, ინგლისურად და რუსულად.">
+        Our small, dedicated team includes certified Montessori guides, a speech therapist, and a sensory integration specialist. We speak Georgian, English, and Russian — so every family feels at home. Our centre is located in the heart of Tbilisi, designed with love to feel like an extension of your child's home.
+      </p>
+      <div class="flex items-center gap-3">
+        <!-- Mini flower -->
+        <svg width="30" height="30" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <ellipse cx="19" cy="10" rx="4.5" ry="7.5" fill="#F4B5C4" transform="rotate(0 19 19)"/>
+          <ellipse cx="19" cy="10" rx="4.5" ry="7.5" fill="#F5D547" transform="rotate(72 19 19)"/>
+          <ellipse cx="19" cy="10" rx="4.5" ry="7.5" fill="#7BC8E8" transform="rotate(144 19 19)"/>
+          <ellipse cx="19" cy="10" rx="4.5" ry="7.5" fill="#5BA888" transform="rotate(216 19 19)"/>
+          <ellipse cx="19" cy="10" rx="4.5" ry="7.5" fill="#F4B5C4" transform="rotate(288 19 19)"/>
+          <circle cx="19" cy="19" r="5.5" fill="#FFF8E7"/>
+          <circle cx="19" cy="19" r="3.5" fill="#F5D547"/>
+        </svg>
+        <span class="text-[#2D3A8C]/55 font-bold text-sm italic"
+              data-en="A place where children bloom."
+              data-ka="ადგილი, სადაც ბავშვები ყვავიან.">A place where children bloom.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CONTACT — mint background
+═══════════════════════════════════════════════════════ -->
+<section id="contact" class="bg-[#5BA888] py-24 px-4 sm:px-8 relative overflow-hidden">
+  <svg class="absolute -top-20 -right-20 w-80 h-80 opacity-22 blob-float" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <path d="M210,50 C295,30 380,120 360,220 C340,320 250,385 155,370 C60,355 5,265 30,165 C55,65 125,70 210,50Z" fill="#F5D547"/>
+  </svg>
+  <svg class="absolute bottom-0 left-1/4 w-60 h-60 opacity-15 blob-float-slow" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <path d="M200,50 C290,30 370,100 360,200 C350,300 270,370 180,360 C90,350 20,270 30,170 C40,70 110,70 200,50Z" fill="#F4B5C4"/>
+  </svg>
+
+  <div class="max-w-7xl mx-auto relative z-10 grid md:grid-cols-2 gap-14 items-start">
+
+    <!-- Contact info -->
+    <div>
+      <p class="text-[#FFF8E7]/75 font-black uppercase tracking-widest text-sm mb-2"
+         data-en="Say hello" data-ka="გამარჯობის თქმა">Say hello</p>
+      <h2 class="text-4xl sm:text-5xl font-black text-[#FFF8E7] mb-10"
+          data-en="Get in Touch" data-ka="დაგვიკავშირდი">Get in Touch</h2>
+
+      <div class="flex flex-col gap-7">
+        <!-- Address -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-[#FFF8E7]/20 rounded-2xl flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#FFF8E7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7z" stroke-linejoin="round"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-black text-[#FFF8E7] mb-0.5" data-en="Address" data-ka="მისამართი">Address</p>
+            <p class="text-[#FFF8E7]/75 font-semibold"
+               data-en="123 Chavchavadze Ave, Vake, Tbilisi, Georgia"
+               data-ka="ჭავჭავაძის გამზ. 123, ვაკე, თბილისი, საქართველო">123 Chavchavadze Ave, Vake, Tbilisi, Georgia</p>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-[#FFF8E7]/20 rounded-2xl flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#FFF8E7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C9.6 21 3 14.4 3 6c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-black text-[#FFF8E7] mb-0.5" data-en="Phone / WhatsApp" data-ka="ტელეფონი / WhatsApp">Phone / WhatsApp</p>
+            <a href="tel:+995599000000" class="text-[#FFF8E7]/75 font-semibold hover:text-[#FFF8E7] transition-colors">+995 599 000 000</a>
+          </div>
+        </div>
+
+        <!-- Instagram -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-[#FFF8E7]/20 rounded-2xl flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#FFF8E7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="6"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-black text-[#FFF8E7] mb-0.5">Instagram</p>
+            <a href="#" class="text-[#FFF8E7]/75 font-semibold hover:text-[#FFF8E7] transition-colors">@montessori.tbilisi</a>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-[#FFF8E7]/20 rounded-2xl flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#FFF8E7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.8 21.5 10.4 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z" stroke-linejoin="round"/>
+              <path d="M9 10.5c.4 2.5 3.8 5.9 6.3 6.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-black text-[#FFF8E7] mb-0.5">WhatsApp</p>
+            <a href="#" class="text-[#FFF8E7]/75 font-semibold hover:text-[#FFF8E7] transition-colors"
+               data-en="Message us directly" data-ka="გამოგვიგზავნე შეტყობინება">Message us directly</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="bg-[#FFF8E7] rounded-[40px] p-8 sm:p-10">
+      <h3 class="text-2xl font-black text-[#2D3A8C] mb-7"
+          data-en="Book a Trial or Ask a Question"
+          data-ka="დაჯავშნე სეანსი ან დასვი კითხვა">Book a Trial or Ask a Question</h3>
+      <form id="contact-form" onsubmit="handleFormSubmit(event)" class="flex flex-col gap-5">
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[#2D3A8C] font-bold text-sm" for="f-name"
+                 data-en="Your name" data-ka="თქვენი სახელი">Your name</label>
+          <input type="text" id="f-name" name="name" required
+                 class="border-2 border-[#2D3A8C]/20 rounded-2xl px-5 py-3 font-semibold text-[#2D3A8C] bg-white transition-colors placeholder:text-[#2D3A8C]/30"
+                 data-placeholder-en="e.g. Nino Beridze" data-placeholder-ka="მაგ. ნინო ბერიძე"
+                 placeholder="e.g. Nino Beridze" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[#2D3A8C] font-bold text-sm" for="f-age"
+                 data-en="Child's age" data-ka="ბავშვის ასაკი">Child's age</label>
+          <input type="text" id="f-age" name="child-age" required
+                 class="border-2 border-[#2D3A8C]/20 rounded-2xl px-5 py-3 font-semibold text-[#2D3A8C] bg-white transition-colors placeholder:text-[#2D3A8C]/30"
+                 data-placeholder-en="e.g. 2.5 years" data-placeholder-ka="მაგ. 2.5 წელი"
+                 placeholder="e.g. 2.5 years" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[#2D3A8C] font-bold text-sm" for="f-msg"
+                 data-en="Message" data-ka="შეტყობინება">Message</label>
+          <textarea id="f-msg" name="message" rows="4" required
+                    class="border-2 border-[#2D3A8C]/20 rounded-2xl px-5 py-3 font-semibold text-[#2D3A8C] bg-white transition-colors placeholder:text-[#2D3A8C]/30 resize-none"
+                    data-placeholder-en="Tell us a bit about your child and what you're looking for…"
+                    data-placeholder-ka="მოგვიყევი შენი ბავშვის შესახებ…"
+                    placeholder="Tell us a bit about your child and what you're looking for…"></textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full bg-[#2D3A8C] text-[#FFF8E7] font-black text-base py-4 rounded-full hover:bg-[#2D3A8C]/85 transition-colors mt-1"
+                data-en="Send Message" data-ka="გაგზავნა">Send Message</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER — navy background
+═══════════════════════════════════════════════════════ -->
+<footer class="bg-[#2D3A8C] py-12 px-4 sm:px-8">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#F4B5C4" transform="rotate(0 19 19)"/>
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#F5D547" transform="rotate(60 19 19)"/>
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#7BC8E8" transform="rotate(120 19 19)"/>
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#F4B5C4" transform="rotate(180 19 19)"/>
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#5BA888" transform="rotate(240 19 19)"/>
+        <ellipse cx="19" cy="10" rx="5.5" ry="8.5" fill="#F5D547" transform="rotate(300 19 19)"/>
+        <circle cx="19" cy="19" r="6.5" fill="#2D3A8C"/>
+        <circle cx="19" cy="19" r="4" fill="#F5D547"/>
+      </svg>
+      <div>
+        <p class="text-[#FFF8E7] font-black text-base leading-tight">Montessori Tbilisi</p>
+        <p class="text-[#FFF8E7]/45 font-semibold text-xs"
+           data-en="Early childhood centre" data-ka="ადრეული განათლების ცენტრი">Early childhood centre</p>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <p class="text-[#FFF8E7]/45 font-semibold text-sm text-center"
+       data-en="© 2025 Montessori Tbilisi. All rights reserved."
+       data-ka="© 2025 მონტესორი თბილისი. ყველა უფლება დაცულია.">
+      © 2025 Montessori Tbilisi. All rights reserved.
+    </p>
+
+    <!-- Social links -->
+    <div class="flex items-center gap-3">
+      <a href="#" aria-label="Instagram"
+         class="w-10 h-10 rounded-full bg-[#FFF8E7]/10 hover:bg-[#FFF8E7]/20 flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5 text-[#FFF8E7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="6"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="#" aria-label="WhatsApp"
+         class="w-10 h-10 rounded-full bg-[#FFF8E7]/10 hover:bg-[#FFF8E7]/20 flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5 text-[#FFF8E7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.8 21.5 10.4 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z" stroke-linejoin="round"/>
+          <path d="M9 10.5c.4 2.5 3.8 5.9 6.3 6.3" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT — language toggle, mobile menu, form
+═══════════════════════════════════════════════════════ -->
+<script>
+  // ── Snappy smooth scroll (easeOutExpo — fast launch, clean stop) ────
+  function easeOutExpo(t) {
+    return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  }
+
+  function snapScrollTo(targetId) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    const headerH = document.querySelector('header').offsetHeight;
+    const dest = el.getBoundingClientRect().top + window.pageYOffset - headerH;
+    const start = window.pageYOffset;
+    const dist = dest - start;
+    const duration = Math.min(Math.max(Math.abs(dist) * 0.35, 320), 680);
+    let t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      const p = Math.min((ts - t0) / duration, 1);
+      window.scrollTo(0, start + dist * easeOutExpo(p));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Intercept all internal anchor clicks
+  document.addEventListener('click', function(e) {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    e.preventDefault();
+    // Close mobile menu if open
+    const menu = document.getElementById('mobile-menu');
+    if (!menu.classList.contains('hidden')) {
+      menu.classList.add('hidden');
+      menu.classList.remove('flex');
+    }
+    snapScrollTo(id);
+  });
+
+  // ── Language state ───────────────────────────────────
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+
+    // Update toggle button styles
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ka').classList.toggle('active', lang === 'ka');
+
+    // Swap text on all elements with data-en / data-ka
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (val !== null) el.textContent = val;
+    });
+
+    // Swap placeholder text on inputs / textareas
+    document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+      const ph = el.getAttribute('data-placeholder-' + lang);
+      if (ph) el.placeholder = ph;
+    });
+
+    document.documentElement.lang = lang === 'ka' ? 'ka' : 'en';
+  }
+
+  // ── Mobile menu toggle ───────────────────────────────
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const isHidden = menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', !isHidden);
+    menu.classList.toggle('flex', isHidden);
+  }
+
+
+  // ── Contact form ─────────────────────────────────────
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim() || 'there';
+    const msg = currentLang === 'ka'
+      ? `გმადლობთ, ${name}! დაგიკავშირდებით მალე.`
+      : `Thanks, ${name}! We'll be in touch very soon.`;
+    alert(msg);
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>
